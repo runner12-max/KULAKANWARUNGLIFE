@@ -391,16 +391,32 @@
         body.dark-mode #greetingModalContent,
         body.dark-mode #overBudgetModalContent,
         body.dark-mode #disclaimerReminderContent,
-        body.dark-mode #itemSavedModalContent {
+        body.dark-mode #itemSavedModalContent,
+        body.dark-mode #featuresGuideModalContent {
             background-color: #10233F;
             color: #FFF7D6;
             border-color: #335C99;
         }
         body.dark-mode #receiptModalContent .bg-\[\#FFF7D6\],
         body.dark-mode #disclaimerModalContent .bg-\[\#FFF7D6\],
-        body.dark-mode #cheapestMapModalContent .bg-\[\#FFFDF2\] {
+        body.dark-mode #cheapestMapModalContent .bg-\[\#FFFDF2\],
+        body.dark-mode #featuresGuideModalContent .bg-\[\#FFF7D6\] {
             background-color: #0B1A30;
             color: #FFF7D6;
+        }
+
+        body.dark-mode #headerMenuDropdown {
+            background-color: #10233F;
+            border-color: #335C99;
+            box-shadow: 0 6px 0 #040B16;
+        }
+        body.dark-mode #headerMenuBtn {
+            background-color: #1B4379;
+            color: #FFC800;
+            border-color: #335C99;
+        }
+        body.dark-mode #headerMenuBtn:hover {
+            background-color: #2A64A8;
         }
 
         /* Banner Disclaimer & Footer Kredit */
@@ -425,6 +441,12 @@
             background-color: #0B1A30;
             color: #FFC800;
             border-color: rgba(255, 200, 0, 0.45);
+        }
+        /* Label Satuan di Mode Gelap */
+        body.dark-mode .item-unit-badge {
+            background-color: #1B4379;
+            color: #FFE98A;
+            border: 1px solid #335C99;
         }
         body.dark-mode .priority-toggle-label {
             background-color: #0B1A30;
@@ -460,23 +482,125 @@
             color: #0F274A !important;
             border-color: #0F274A !important;
         }
+
+        /* =========================================================
+           MODE RINGKAS (COMPACT MODE) - MUAT 2x LEBIH BANYAK BARANG
+           ========================================================= */
+        body.compact-mode #itemsContainer {
+            gap: 0.375rem; /* 6px jarak antar kartu */
+        }
+        body.compact-mode #itemsContainer > * {
+            margin-top: 0 !important;
+            margin-bottom: 0 !important;
+        }
+        body.compact-mode #itemsContainer .anime-card-sm {
+            padding: 0.45rem 0.6rem !important;
+            border-radius: 0.85rem !important;
+            border-width: 2px !important;
+            box-shadow: 0 2px 0 var(--wls-navy-deep) !important;
+            gap: 0.4rem !important;
+        }
+        body.compact-mode #itemsContainer .anime-checkbox {
+            width: 22px;
+            height: 22px;
+            border-width: 2px;
+            border-radius: 6px;
+            box-shadow: 0 2px 0 var(--wls-navy-deep);
+        }
+        body.compact-mode #itemsContainer .anime-checkbox:checked::before {
+            width: 10px;
+            height: 6px;
+            border-left-width: 3px;
+            border-bottom-width: 3px;
+        }
+        body.compact-mode #itemsContainer .w-11.h-11 {
+            width: 1.9rem !important;
+            height: 1.9rem !important;
+            font-size: 1.05rem !important;
+            border-radius: 0.5rem !important;
+            border-width: 1.5px !important;
+        }
+        body.compact-mode #itemsContainer .item-name {
+            font-size: 0.82rem !important;
+            line-height: 1.1 !important;
+        }
+        body.compact-mode #itemsContainer .item-unit-badge {
+            font-size: 9px !important;
+            padding: 1px 5px !important;
+        }
+        body.compact-mode #itemsContainer .item-note-pill {
+            font-size: 9px !important;
+            padding: 1px 5px !important;
+            margin-top: 2px !important;
+        }
+        body.compact-mode #itemsContainer .grid.grid-cols-3 button {
+            padding: 0.25rem 0.35rem !important;
+            border-radius: 0.55rem !important;
+            border-width: 1.5px !important;
+        }
+        body.compact-mode #itemsContainer .grid.grid-cols-3 button .font-display {
+            font-size: 0.72rem !important;
+            line-height: 1.05 !important;
+        }
+        body.compact-mode #itemsContainer .grid.grid-cols-3 button span {
+            font-size: 8.5px !important;
+        }
+        body.compact-mode #itemsContainer .anime-btn {
+            padding: 0.2rem 0.35rem !important;
+            border-radius: 0.55rem !important;
+            border-width: 1.5px !important;
+            box-shadow: 0 2px 0 var(--wls-navy-deep) !important;
+        }
+        body.compact-mode #itemsContainer .anime-btn span {
+            font-size: 8.5px !important;
+        }
+        body.compact-mode #itemsContainer .mt-1 {
+            margin-top: 0.15rem !important;
+        }
     </style>
 </head>
 <body class="min-h-screen pb-28">
 
     <!-- Header Utama dengan Logo 3D Warung Life Simulator & Subjudul -->
-    <header class="bg-[#0F274A] border-b-4 border-[#FFC800] py-7 px-4 shadow-md overflow-hidden relative">
-        <!-- Tombol Toggle Tema & Login / Akun Juragan (Kanan Atas) -->
-        <div class="max-w-5xl mx-auto flex justify-end items-center gap-2 mb-2 sm:mb-0 sm:absolute sm:top-4 sm:right-4 z-20">
+    <header class="bg-[#0F274A] border-b-4 border-[#FFC800] py-7 px-4 shadow-md relative">
+        <!-- Tombol Toggle Tema & Menu Garis 3 (Panduan & Login Juragan) (Kanan Atas) -->
+        <div class="max-w-5xl mx-auto flex justify-end items-center gap-2 mb-2 sm:mb-0 sm:absolute sm:top-4 sm:right-4 z-30">
             <button type="button" id="themeToggleBtn" aria-label="Aktifkan Mode Malam" title="Aktifkan Mode Malam"
                 class="anime-btn bg-[#FFF7D6] hover:bg-[#FFC800] text-[#0F274A] font-display text-sm sm:text-base px-2.5 py-1.5 rounded-xl flex items-center justify-center transition-colors">
                 <span id="themeToggleIcon">🌙</span>
             </button>
-            <button type="button" id="openLoginModalBtn"
-                class="anime-btn bg-[#FFC800] hover:bg-[#e6b400] text-[#0F274A] font-display text-xs sm:text-sm px-3.5 py-1.5 rounded-xl flex items-center gap-1.5">
-                <span id="loginBtnIcon">👤</span>
-                <span id="loginBtnText">Login Juragan</span>
-            </button>
+
+            <!-- Dropdown Menu Garis 3 -->
+            <div class="relative" id="headerMenuWrapper">
+                <button type="button" id="headerMenuBtn" aria-label="Buka Menu" aria-expanded="false" title="Menu Panduan &amp; Login"
+                    class="anime-btn bg-[#FFC800] hover:bg-[#e6b400] text-[#0F274A] font-display text-sm sm:text-base px-2.5 py-1.5 rounded-xl flex items-center justify-center transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" viewBox="0 0 24 24">
+                        <path d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+
+                <!-- Pilihan di dalam Menu Garis 3 -->
+                <div id="headerMenuDropdown" class="hidden absolute right-0 mt-2 w-52 bg-[#FFF7D6] border-3 border-[#0F274A] rounded-2xl shadow-[0_6px_0_#0F274A] p-2.5 space-y-2 z-50">
+                    <button type="button" id="openFeaturesGuideBtn" aria-label="Buka Panduan Fitur"
+                        class="anime-btn w-full bg-white hover:bg-[#FFC800] text-[#0F274A] font-display text-sm px-3 py-2 rounded-xl flex items-center gap-2 transition-colors">
+                        <span>❓</span>
+                        <span>Panduan</span>
+                    </button>
+                    <button type="button" id="toggleCompactModeBtn" aria-label="Aktifkan Mode Ringkas"
+                        class="anime-btn w-full bg-white hover:bg-[#FFC800] text-[#0F274A] font-display text-sm px-3 py-2 rounded-xl flex items-center justify-between gap-2 transition-colors">
+                        <span class="flex items-center gap-2">
+                            <span>📐</span>
+                            <span>Mode Ringkas</span>
+                        </span>
+                        <span id="compactModeBadge" class="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-600 border border-[#0F274A]/30">OFF</span>
+                    </button>
+                    <button type="button" id="openLoginModalBtn"
+                        class="anime-btn w-full bg-[#FFC800] hover:bg-[#e6b400] text-[#0F274A] font-display text-sm px-3 py-2 rounded-xl flex items-center gap-2 transition-colors">
+                        <span id="loginBtnIcon">👤</span>
+                        <span id="loginBtnText" class="truncate">Login Juragan</span>
+                    </button>
+                </div>
+            </div>
         </div>
 
         <div class="max-w-5xl mx-auto text-center flex flex-col items-center">
@@ -839,6 +963,67 @@
             <div class="p-4 pt-3 border-t-2 border-[#0F274A]/10 bg-[#FFF7D6] flex-shrink-0">
                 <button type="button" id="okDisclaimerBtn" class="anime-btn w-full bg-[#1B4379] hover:bg-[#0F274A] text-[#FFC800] font-display py-2.5 rounded-xl text-base">
                     Sip, Paham Juragan!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Pop-up Panduan Fitur Singkat (Quick Guide) -->
+    <div id="featuresGuideModal" class="fixed inset-0 z-[68] hidden bg-[#0F274A]/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div id="featuresGuideModalContent" class="anime-card rounded-3xl max-w-md w-full bg-[#FFF7D6] border-4 border-[#0F274A] overflow-hidden flex flex-col max-h-[85vh]">
+            <!-- Header -->
+            <div class="bg-[#1B4379] px-5 py-4 flex items-center justify-between border-b-4 border-[#FFC800] flex-shrink-0">
+                <h2 class="font-display text-lg sm:text-xl text-[#FFC800] flex items-center gap-2">
+                    <span>📖</span> Fitur Utama &amp; Cara Pakai
+                </h2>
+                <button type="button" id="closeFeaturesGuideModalBtn" aria-label="Tutup panduan"
+                    class="text-[#FFF7D6] hover:text-[#FFC800] font-black text-2xl leading-none">&times;</button>
+            </div>
+
+            <!-- Isi Daftar Fitur (Scrollable) -->
+            <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-2.5 text-xs sm:text-sm font-bold text-[#0F274A] leading-snug">
+                <div class="bg-white border-2 border-[#0F274A] rounded-2xl p-3 flex items-start gap-2.5 shadow-sm">
+                    <span class="text-lg flex-shrink-0 leading-none mt-0.5">⚖️</span>
+                    <p><span class="font-display text-[#1B4379]">Perbandingan 3 Toko &amp; Promo:</span> Bandingkan harga Online, Toserba, dan Grosir H. Maman (kotak hijau = termurah), plus tombol <span class="font-extrabold text-[#C82B19]">DISKON</span> (10% Online / 30% Toserba).</p>
+                </div>
+                <div class="bg-white border-2 border-[#0F274A] rounded-2xl p-3 flex items-start gap-2.5 shadow-sm">
+                    <span class="text-lg flex-shrink-0 leading-none mt-0.5">📅</span>
+                    <p><span class="font-display text-[#1B4379]">Jadwal Buka/Tutup Toko:</span> Pilih hari Senin–Minggu agar toko yang tutup otomatis ditandai (<em>Toserba: Senin &amp; Rabu</em>; <em>H. Maman: Selasa &amp; Kamis</em>).</p>
+                </div>
+                <div class="bg-white border-2 border-[#0F274A] rounded-2xl p-3 flex items-start gap-2.5 shadow-sm">
+                    <span class="text-lg flex-shrink-0 leading-none mt-0.5">💰</span>
+                    <p><span class="font-display text-[#1B4379]">Modal Kulakan &amp; Over Budget:</span> Atur batas budget belanja dan dapatkan notifikasi otomatis jika total belanja melebihi modal.</p>
+                </div>
+                <div class="bg-white border-2 border-[#0F274A] rounded-2xl p-3 flex items-start gap-2.5 shadow-sm">
+                    <span class="text-lg flex-shrink-0 leading-none mt-0.5">🗺️</span>
+                    <p><span class="font-display text-[#1B4379]">Peta Belanja Termurah:</span> Klik kartu <span class="font-extrabold">Total Harga Termurah</span> untuk melihat daftar paling hemat per toko &amp; langsung masukkan ke struk.</p>
+                </div>
+                <div class="bg-white border-2 border-[#0F274A] rounded-2xl p-3 flex items-start gap-2.5 shadow-sm">
+                    <span class="text-lg flex-shrink-0 leading-none mt-0.5">🔍</span>
+                    <p><span class="font-display text-[#1B4379]">Cari, Filter &amp; Prioritas:</span> Gunakan pencarian, kategori (<em>Dapur / Minuman</em>), filter toko termurah, dan bintang (<span class="font-extrabold">⭐</span>) agar barang penting selalu di atas.</p>
+                </div>
+                <div class="bg-white border-2 border-[#0F274A] rounded-2xl p-3 flex items-start gap-2.5 shadow-sm">
+                    <span class="text-lg flex-shrink-0 leading-none mt-0.5">✅</span>
+                    <p><span class="font-display text-[#1B4379]">Checklist, Catatan &amp; Edit:</span> Centang barang selesai, tambah barang baru, ubah harga, atau sisipkan catatan singkat.</p>
+                </div>
+                <div class="bg-white border-2 border-[#0F274A] rounded-2xl p-3 flex items-start gap-2.5 shadow-sm">
+                    <span class="text-lg flex-shrink-0 leading-none mt-0.5">🧾</span>
+                    <p><span class="font-display text-[#1B4379]">Detail Struk &amp; Simpan PNG:</span> Rekap belanjaan otomatis terpisah per toko dan bisa langsung diunduh jadi gambar (<span class="font-extrabold">PNG</span>).</p>
+                </div>
+                <div class="bg-white border-2 border-[#0F274A] rounded-2xl p-3 flex items-start gap-2.5 shadow-sm">
+                    <span class="text-lg flex-shrink-0 leading-none mt-0.5">🌙</span>
+                    <p><span class="font-display text-[#1B4379]">Mode Malam &amp; Login Juragan:</span> Klik ikon <span class="font-extrabold">🌙/☀️</span> untuk ganti tema dan menu <span class="font-extrabold">Login/Daftar</span> untuk menyimpan data kulakanmu (Unfinish).</p>
+                </div>
+            </div>
+
+            <!-- Footer Modal -->
+            <div class="p-4 pt-3 border-t-2 border-[#0F274A]/15 bg-[#FFF7D6] flex-shrink-0 space-y-3">
+                <label for="hideGuideCheckbox" class="flex items-center justify-center gap-2 text-xs font-extrabold text-[#0F274A] cursor-pointer select-none">
+                    <input id="hideGuideCheckbox" type="checkbox" class="w-4 h-4 accent-[#1B4379] cursor-pointer rounded">
+                    <span>Jangan tampilkan otomatis lagi</span>
+                </label>
+                <button type="button" id="okFeaturesGuideBtn" class="anime-btn w-full bg-[#22C55E] hover:bg-[#16a34a] text-white font-display py-2.5 rounded-xl text-base">
+                    Mengerti, Mulai Kulakan! 🚀
                 </button>
             </div>
         </div>
@@ -2398,7 +2583,7 @@
                                     </div>
                                     <div class="flex flex-wrap items-center gap-1.5 mt-1">
                                         ${isPriority ? '<span class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-[#FFC800] text-[#0F274A] border border-[#0F274A] uppercase tracking-wide">PRIORITAS</span>' : ''}
-                                        <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-[#1B4379]/10 text-[#1B4379] uppercase">${item.unit}</span>
+                                        <span class="item-unit-badge text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-[#1B4379]/10 text-[#1B4379] uppercase">${item.unit}</span>
                                         <button onclick="openEditModal(${item.id})" class="text-[11px] font-extrabold text-[#F5820D] hover:underline">Edit Harga</button>
                                     </div>
                                     ${noteText ? `<div class="item-note-pill mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-lg bg-[#FFF7D6] text-[#0F274A] border border-[#0F274A]/25 max-w-full"><span class="flex-shrink-0">📝</span><span class="truncate">${noteText}</span></div>` : ''}
@@ -3623,12 +3808,137 @@
 
         // Modal sambutan awal: klik di bagian mana saja untuk menutup tanpa suara sapaan
         const welcomeModal = document.getElementById('welcomeModal');
+        const featuresGuideModal = document.getElementById('featuresGuideModal');
+        const featuresGuideModalContent = document.getElementById('featuresGuideModalContent');
+        const hideGuideCheckbox = document.getElementById('hideGuideCheckbox');
+        let guideOpenedManually = false;
+
+        function openFeaturesGuideModal(isManual = false) {
+            if (!featuresGuideModal || !featuresGuideModalContent) return;
+            guideOpenedManually = isManual;
+            if (hideGuideCheckbox) {
+                hideGuideCheckbox.checked = localStorage.getItem('wls_hide_guide') === 'true';
+            }
+            playSfx('drawerOpen');
+            featuresGuideModal.classList.remove('hidden');
+            featuresGuideModalContent.classList.remove('animate-pop-in');
+            void featuresGuideModalContent.offsetWidth;
+            featuresGuideModalContent.classList.add('animate-pop-in');
+        }
+
+        function closeFeaturesGuideModal() {
+            if (!featuresGuideModal || featuresGuideModal.classList.contains('hidden')) return;
+            if (hideGuideCheckbox) {
+                if (hideGuideCheckbox.checked) {
+                    localStorage.setItem('wls_hide_guide', 'true');
+                } else {
+                    localStorage.removeItem('wls_hide_guide');
+                }
+            }
+            playSfx('disclaimerConfirm');
+            featuresGuideModal.classList.add('hidden');
+            if (!guideOpenedManually) {
+                scheduleDisclaimerReminder();
+            }
+        }
+
+        const openFeaturesGuideBtn = document.getElementById('openFeaturesGuideBtn');
+        const headerMenuBtn = document.getElementById('headerMenuBtn');
+        const headerMenuDropdown = document.getElementById('headerMenuDropdown');
+        const headerMenuWrapper = document.getElementById('headerMenuWrapper');
+
+        function closeHeaderMenu() {
+            if (!headerMenuDropdown || !headerMenuBtn) return;
+            headerMenuDropdown.classList.add('hidden');
+            headerMenuBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        if (headerMenuBtn && headerMenuDropdown) {
+            headerMenuBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isHidden = headerMenuDropdown.classList.contains('hidden');
+                if (isHidden) {
+                    headerMenuDropdown.classList.remove('hidden');
+                    headerMenuDropdown.classList.remove('animate-pop-in');
+                    void headerMenuDropdown.offsetWidth;
+                    headerMenuDropdown.classList.add('animate-pop-in');
+                    headerMenuBtn.setAttribute('aria-expanded', 'true');
+                    playSfx('filterMenuOpen');
+                } else {
+                    closeHeaderMenu();
+                }
+            });
+
+            document.addEventListener('click', (e) => {
+                if (headerMenuWrapper && !headerMenuWrapper.contains(e.target)) {
+                    closeHeaderMenu();
+                }
+            });
+        }
+
+        if (openFeaturesGuideBtn) {
+            openFeaturesGuideBtn.addEventListener('click', () => {
+                closeHeaderMenu();
+                openFeaturesGuideModal(true);
+            });
+        }
+
+        // Kontrol Toggle Mode Ringkas (Compact Mode)
+        const toggleCompactModeBtn = document.getElementById('toggleCompactModeBtn');
+        const compactModeBadge = document.getElementById('compactModeBadge');
+
+        function applyCompactMode(enabled) {
+            document.body.classList.toggle('compact-mode', enabled);
+            if (toggleCompactModeBtn) {
+                toggleCompactModeBtn.setAttribute('aria-label', enabled ? 'Matikan Mode Ringkas' : 'Aktifkan Mode Ringkas');
+                if (enabled) {
+                    toggleCompactModeBtn.classList.remove('bg-white', 'text-[#0F274A]');
+                    toggleCompactModeBtn.classList.add('bg-[#16A34A]', 'text-white');
+                } else {
+                    toggleCompactModeBtn.classList.remove('bg-[#16A34A]', 'text-white');
+                    toggleCompactModeBtn.classList.add('bg-white', 'text-[#0F274A]');
+                }
+            }
+            if (compactModeBadge) {
+                compactModeBadge.textContent = enabled ? 'ON' : 'OFF';
+                if (enabled) {
+                    compactModeBadge.className = 'text-[10px] font-black px-1.5 py-0.5 rounded-full bg-[#FFC800] text-[#0F274A] border border-[#0F274A]';
+                } else {
+                    compactModeBadge.className = 'text-[10px] font-black px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-600 border border-[#0F274A]/30';
+                }
+            }
+        }
+
+        if (toggleCompactModeBtn) {
+            toggleCompactModeBtn.addEventListener('click', () => {
+                const willEnable = !document.body.classList.contains('compact-mode');
+                applyCompactMode(willEnable);
+                localStorage.setItem('wls_compact_mode', willEnable ? 'true' : 'false');
+                playSfx(willEnable ? 'starOn' : 'starOff');
+                closeHeaderMenu();
+                showToast(
+                    willEnable ? 'Mode Ringkas aktif! Lebih hemat layar 📱' : 'Mode Ringkas dimatikan.',
+                    willEnable ? '📐' : '📏'
+                );
+            });
+        }
+        document.getElementById('closeFeaturesGuideModalBtn').addEventListener('click', closeFeaturesGuideModal);
+        document.getElementById('okFeaturesGuideBtn').addEventListener('click', closeFeaturesGuideModal);
+        featuresGuideModal.addEventListener('click', (e) => {
+            if (e.target === featuresGuideModal) closeFeaturesGuideModal();
+        });
+
         if (welcomeModal) {
             welcomeModal.addEventListener('click', () => {
                 welcomeModal.classList.add('hidden');
-                // Pastikan AudioContext aktif saat interaksi pertama & mulai hitung mundur 5 detik pengingat disclaimer
+                // Pastikan AudioContext aktif saat interaksi pertama
                 try { getAudioCtx(); } catch (e) {}
-                scheduleDisclaimerReminder();
+                // Tampilkan Panduan Fitur Singkat terlebih dahulu jika tidak disembunyikan
+                if (localStorage.getItem('wls_hide_guide') !== 'true') {
+                    openFeaturesGuideModal(false);
+                } else {
+                    scheduleDisclaimerReminder();
+                }
             });
         }
 
@@ -3715,7 +4025,10 @@
             loginModal.classList.add('hidden');
         }
 
-        document.getElementById('openLoginModalBtn').addEventListener('click', openLoginModal);
+        document.getElementById('openLoginModalBtn').addEventListener('click', () => {
+            closeHeaderMenu();
+            openLoginModal();
+        });
         document.getElementById('closeLoginModalBtn').addEventListener('click', closeLoginModal);
         document.getElementById('cancelLoginBtn').addEventListener('click', closeLoginModal);
         document.getElementById('cancelRegisterBtn').addEventListener('click', closeLoginModal);
@@ -3918,6 +4231,8 @@
         window.addEventListener('DOMContentLoaded', () => {
             const savedTheme = localStorage.getItem('wls_theme');
             applyTheme(savedTheme === 'dark' ? 'dark' : 'light', false);
+            const savedCompact = localStorage.getItem('wls_compact_mode') === 'true';
+            applyCompactMode(savedCompact);
             scheduleDisclaimerReminder();
         });
 
